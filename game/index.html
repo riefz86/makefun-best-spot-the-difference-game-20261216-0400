@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="eye"></span><span class="eye twin"></span></div>
+      <div>
+        <h1>TWINLIGHT</h1>
+        <p>spot the difference &middot; four little worlds, one sneaky twin</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="pill" id="level-pill"><label>LEVEL</label><strong id="level-name">1 · Harbor Dawn</strong></div>
+      <div class="pill big" id="found-pill"><label>FOUND</label><strong id="found-count">0 / 7</strong><em id="remain-count">7 REMAINING</em></div>
+      <div class="pill" id="timer-pill"><label>TIME</label><strong id="timer">2:00</strong></div>
+      <div class="pill" id="score-pill"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="pill" id="strikes-pill"><label>STRIKES</label><strong id="strikes">○ ○ ○</strong></div>
+    </div>
+  </header>
+
+  <div id="timer-track"><div id="timer-bar"></div></div>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag original">ORIGINAL</span><span class="panel-note">study this one</span></figcaption>
+      <div class="canvas-frame"><canvas id="panel-a" width="600" height="450"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag twin">THE TWIN</span><span class="panel-note">something changed…</span></figcaption>
+      <div class="canvas-frame"><canvas id="panel-b" width="600" height="450"></canvas></div>
+    </figure>
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-stars">★★★</div>
+        <h2 id="overlay-title">Level clear!</h2>
+        <p id="overlay-text">Every difference found.</p>
+        <button id="overlay-button" type="button">Next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <div id="level-select" role="group" aria-label="Choose level"></div>
+    <p id="message">Click a difference on either picture. Wrong clicks cost 5 seconds.</p>
+    <div id="buttons">
+      <button id="hint-button" type="button">💡 Hint <span id="hints-left">×3</span> <kbd>H</kbd></button>
+      <button id="pause-button" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="restart-button" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="sound-button" type="button">🔊 <kbd>M</kbd></button>
+    </div>
+  </footer>
+  <p id="keys">Keyboard: arrow keys move the magnifier ring · <kbd>Enter</kbd> mark it · <kbd>1</kbd>–<kbd>4</kbd> jump to a level · combo finds earn bonus points</p>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
